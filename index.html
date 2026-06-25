@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Yusuf Komilov — komilov.codes</title>
+    <title>Yusuf Komilov — komilov.me</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link
         href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap"
@@ -159,7 +159,7 @@
 
         h1 {
             font-family: 'Space Grotesk', sans-serif;
-            font-size: clamp(2.8rem, 5.5vw, 5rem);
+            font-size: clamp(2rem, 8vw, 5rem);
             font-weight: 700;
             line-height: 1.0;
             letter-spacing: -.035em;
@@ -171,6 +171,7 @@
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
+            white-space: nowrap;
         }
 
         .typewriter-wrap {
@@ -703,6 +704,53 @@
             transform: translateY(0)
         }
 
+        /* LIFE */
+        #life {
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+        }
+
+        .life-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.1rem;
+            margin-top: 3rem;
+        }
+
+        .life-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.5rem 1.4rem;
+            transition: border-color .25s, transform .25s;
+        }
+
+        .life-card:hover {
+            border-color: rgba(0, 212, 255, .3);
+            transform: translateY(-3px);
+        }
+
+        .life-card-icon {
+            font-size: 1.6rem;
+            margin-bottom: .75rem;
+            display: block;
+        }
+
+        .life-card-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: .9rem;
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: .4rem;
+        }
+
+        .life-card-desc {
+            font-size: .75rem;
+            color: var(--muted);
+            font-family: 'Space Grotesk', sans-serif;
+            line-height: 1.7;
+        }
+
         /* MOBILE */
         @media(max-width:860px) {
             nav {
@@ -711,6 +759,64 @@
 
             nav ul {
                 display: none
+            }
+
+            nav ul.open {
+                display: flex;
+                flex-direction: column;
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(5, 8, 16, 0.97);
+                backdrop-filter: blur(20px);
+                justify-content: center;
+                align-items: center;
+                gap: 2.5rem;
+                z-index: 200;
+            }
+
+            nav ul.open a {
+                font-size: 1.1rem;
+                letter-spacing: .1em;
+            }
+
+            nav ul.open .nav-hire {
+                font-size: 1rem !important;
+                padding: .65rem 2rem;
+            }
+
+            .nav-hamburger {
+                display: flex;
+                flex-direction: column;
+                gap: 5px;
+                background: none;
+                border: none;
+                cursor: pointer;
+                padding: 4px;
+                z-index: 301;
+            }
+
+            .nav-hamburger span {
+                display: block;
+                width: 22px;
+                height: 2px;
+                background: var(--white);
+                border-radius: 2px;
+                transition: transform .25s, opacity .25s;
+            }
+
+            .nav-hamburger.active span:nth-child(1) {
+                transform: translateY(7px) rotate(45deg);
+            }
+
+            .nav-hamburger.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .nav-hamburger.active span:nth-child(3) {
+                transform: translateY(-7px) rotate(-45deg);
             }
 
             #hero,
@@ -722,12 +828,23 @@
 
             .about-layout,
             .proj-grid,
-            .skills-layout {
+            .skills-layout,
+            .life-grid {
                 grid-template-columns: 1fr
+            }
+
+            .life-card[style*="grid-column"] {
+                grid-column: span 1 !important;
             }
 
             .scroll-hint {
                 left: 1.5rem
+            }
+        }
+
+        @media(min-width:861px) {
+            .nav-hamburger {
+                display: none;
             }
         }
 
@@ -754,29 +871,34 @@
 
     <nav>
         <a href="#hero" class="logo">
-            <span class="logo-bracket">[</span>YK<span class="logo-bracket">]</span>
+            <img src="data:image/png;base64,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"
+                alt="YK" style="height:34px;width:auto;display:block;">
         </a>
         <ul>
-            <li><a href="#about">About</a></li>
-            <li><a href="#projects">Projects</a></li>
+            <li><a href="#about">About Me</a></li>
             <li><a href="#skills">Skills</a></li>
+            <li><a href="#life">Life</a></li>
             <li><a href="#contact" class="nav-hire">Say Hi</a></li>
         </ul>
+        <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
     </nav>
 
     <!-- HERO -->
     <section id="hero">
         <div class="hero-content">
-            <div class="terminal-line">komilov.codes — Tashkent, UZ</div>
+            <div class="terminal-line">komilov.me — Tashkent, UZ</div>
             <h1>
-                <span class="name">Yusuf<br>Komilov</span>
+                <span class="name">Yusuf Komilov</span>
             </h1>
             <div class="typewriter-wrap">
                 <span id="typewriter-text"></span><span class="cursor"></span>
             </div>
             <p class="hero-bio">
-                3rd-year AI student at New Uzbekistan University. I build things that learn —
-                from neural nets to production pipelines. Curious about everything, certain about very little.
+                Born in Khorezm, raised in Bagat — now building the future in Tashkent.
+                An AI engineer in the making at New Uzbekistan University,
+                somewhere between student and something more.
             </p>
             <div class="btn-row">
                 <a href="#projects" class="btn-primary">View My Work</a>
@@ -790,23 +912,25 @@
     <section id="about">
         <div class="about-layout">
             <div class="reveal">
-                <div class="tag">// about.json</div>
-                <h2>AI student.<br>Builder.</h2>
-                <p class="lead">I'm deep into machine learning, trying to understand how intelligence works — and how to
-                    make it useful in the real world.</p>
+                <div class="tag">// about_me.json</div>
+                <h2>AI engineer.<br><span
+                        style="color:var(--muted);font-size:0.62em;letter-spacing:.01em;font-weight:500">almost.</span>
+                </h2>
+                <p class="lead">From a small town in Khorezm to the AI labs of Tashkent — I'm Yusufboy Komiljonov
+                    Ikromboyevich, working hard to close the gap between student and engineer.</p>
                 <div class="about-facts">
                     <div class="fact">
                         <div class="fact-icon">🎓</div>
                         <div>
                             <div class="fact-title">New Uzbekistan University</div>
-                            <div class="fact-sub">Artificial Intelligence · Year 3 · Tashkent</div>
+                            <div class="fact-sub">Artificial Intelligence · Tashkent</div>
                         </div>
                     </div>
                     <div class="fact">
-                        <div class="fact-icon">🔬</div>
+                        <div class="fact-icon">🏡</div>
                         <div>
-                            <div class="fact-title">Research Focus</div>
-                            <div class="fact-sub">LLMs, RAG systems, computer vision</div>
+                            <div class="fact-title">Khorezm, Bagat</div>
+                            <div class="fact-sub">Born 2006 · Graduated Bagat Specialized School</div>
                         </div>
                     </div>
                     <div class="fact">
@@ -819,8 +943,8 @@
                     <div class="fact">
                         <div class="fact-icon">⚡</div>
                         <div>
-                            <div class="fact-title">Currently</div>
-                            <div class="fact-sub">Building AI projects, exploring agentic systems</div>
+                            <div class="fact-title">The plan</div>
+                            <div class="fact-sub">Become an AI engineer. Not yet — but getting there.</div>
                         </div>
                     </div>
                 </div>
@@ -833,86 +957,29 @@
                     <span style="font-size:.65rem;color:var(--muted);margin-left:.5rem">yusuf.py</span>
                 </div>
                 <div class="code-body">
-                    <pre><span class="c-kw">class</span> <span class="c-prop">Yusuf</span>:
+                    <pre><span class="c-kw">class</span> <span class="c-prop">Yusufboy</span>:
     <span class="c-kw">def</span> <span class="c-prop">__init__</span>(self):
-        self.name    = <span class="c-str">"Yusuf Komilov"</span>
-        self.domain  = <span class="c-str">"komilov.codes"</span>
-        self.year    = <span class="c-num">3</span>  <span class="c-comment"># at NUUz</span>
-        self.city    = <span class="c-str">"Tashkent, UZ"</span>
-        self.loves   = [
+        self.full_name = <span class="c-str">"Yusufboy Komiljonov Ikromboyevich"</span>
+        self.born     = <span class="c-num">2006</span>  <span class="c-comment"># Khorezm, Bagat</span>
+        self.school   = <span class="c-str">"Bagat Specialized School"</span>
+        self.uni      = <span class="c-str">"New Uzbekistan University"</span>
+        self.major    = <span class="c-str">"Artificial Intelligence"</span>
+        self.domain   = <span class="c-str">"komilov.me"</span>
+        self.loves    = [
             <span class="c-str">"machine learning"</span>,
             <span class="c-str">"glowing visuals"</span>,
             <span class="c-str">"late-night debugging"</span>,
             <span class="c-str">"strong tea"</span>,
         ]
 
-    <span class="c-kw">def</span> <span class="c-prop">current_focus</span>(self):
-        <span class="c-kw">return</span> {
-            <span class="c-str">"learning"</span>: <span class="c-str">"transformers"</span>,
-            <span class="c-str">"building"</span>: <span class="c-str">"RAG pipelines"</span>,
-            <span class="c-str">"dreaming"</span>: <span class="c-str">"AGI someday"</span>,
-        }
+    <span class="c-kw">def</span> <span class="c-prop">title</span>(self):
+        <span class="c-comment"># aspirational, but earnest</span>
+        <span class="c-kw">return</span> <span class="c-str">"AI Engineer (in progress...)"</span>
 
-yusuf = <span class="c-prop">Yusuf</span>()
+yusuf = <span class="c-prop">Yusufboy</span>()
 <span class="c-comment"># open to collab ↑</span></pre>
                 </div>
             </div>
-        </div>
-    </section>
-
-    <!-- PROJECTS -->
-    <section id="projects">
-        <div class="reveal">
-            <div class="tag">// projects</div>
-            <h2>Things I've built</h2>
-            <p class="lead">University projects, experiments, and whatever I'm hacking on at the moment.</p>
-        </div>
-        <div class="proj-grid reveal" style="transition-delay:.12s">
-
-            <div class="proj-card">
-                <div class="proj-status status-active">● Active</div>
-                <div class="proj-title">UzLLM — Uzbek Language Model</div>
-                <p class="proj-desc">Fine-tuning a transformer for Uzbek NLP. Tackling low-resource language challenges
-                    with custom tokenization and domain-adapted pretraining.</p>
-                <div class="proj-tags">
-                    <span class="proj-tag">PyTorch</span><span class="proj-tag">HuggingFace</span>
-                    <span class="proj-tag">LoRA</span><span class="proj-tag">Uzbek NLP</span>
-                </div>
-            </div>
-
-            <div class="proj-card">
-                <div class="proj-status status-active">● Active</div>
-                <div class="proj-title">Campus RAG Assistant</div>
-                <p class="proj-desc">An AI Q&A system for NUUz students. Indexes course materials, schedules, and docs
-                    using hybrid search + re-ranking for accurate retrieval.</p>
-                <div class="proj-tags">
-                    <span class="proj-tag">LangChain</span><span class="proj-tag">ChromaDB</span>
-                    <span class="proj-tag">FastAPI</span><span class="proj-tag">RAG</span>
-                </div>
-            </div>
-
-            <div class="proj-card">
-                <div class="proj-status status-wip">◐ In Progress</div>
-                <div class="proj-title">Neural Style Transfer App</div>
-                <p class="proj-desc">Real-time artistic style transfer using CNNs. Optimized for CPU inference so it
-                    works without a GPU — built for fun, turned into a demo.</p>
-                <div class="proj-tags">
-                    <span class="proj-tag">Computer Vision</span><span class="proj-tag">TensorFlow</span>
-                    <span class="proj-tag">ONNX</span><span class="proj-tag">Streamlit</span>
-                </div>
-            </div>
-
-            <div class="proj-card">
-                <div class="proj-status status-research">◈ Research</div>
-                <div class="proj-title">Attention Visualizer</div>
-                <p class="proj-desc">Interactive tool to explore transformer attention patterns across layers and heads.
-                    Helps students (and me) build intuition for how attention actually works.</p>
-                <div class="proj-tags">
-                    <span class="proj-tag">Interpretability</span><span class="proj-tag">D3.js</span>
-                    <span class="proj-tag">BERTviz</span><span class="proj-tag">React</span>
-                </div>
-            </div>
-
         </div>
     </section>
 
@@ -988,6 +1055,55 @@ yusuf = <span class="c-prop">Yusuf</span>()
                                     style="background:linear-gradient(90deg,var(--green),var(--cyan));width:0%"></div>
                             </div>
                         </div>
+                        <div class="skill-item">
+                            <div class="skill-name-row"><span class="skill-name">C++</span><span
+                                    class="skill-pct">78%</span></div>
+                            <div class="skill-track">
+                                <div class="skill-fill" data-w="78"
+                                    style="background:linear-gradient(90deg,var(--green),var(--cyan));width:0%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-name-row"><span class="skill-name">Swift</span><span
+                                    class="skill-pct">32%</span></div>
+                            <div class="skill-track">
+                                <div class="skill-fill" data-w="32"
+                                    style="background:linear-gradient(90deg,var(--green),var(--cyan));width:0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skill-group">
+                    <div class="skill-group-title">Data & Analytics</div>
+                    <div class="skill-bar-row">
+                        <div class="skill-item">
+                            <div class="skill-name-row"><span class="skill-name">SQL</span><span
+                                    class="skill-pct">75%</span></div>
+                            <div class="skill-track">
+                                <div class="skill-fill" data-w="75"
+                                    style="background:linear-gradient(90deg,var(--violet),var(--indigo));width:0%">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-name-row"><span class="skill-name">Power BI</span><span
+                                    class="skill-pct">45%</span></div>
+                            <div class="skill-track">
+                                <div class="skill-fill" data-w="45"
+                                    style="background:linear-gradient(90deg,var(--violet),var(--indigo));width:0%">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-name-row"><span class="skill-name">Tableau</span><span
+                                    class="skill-pct">38%</span></div>
+                            <div class="skill-track">
+                                <div class="skill-fill" data-w="38"
+                                    style="background:linear-gradient(90deg,var(--violet),var(--indigo));width:0%">
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1017,7 +1133,7 @@ yusuf = <span class="c-prop">Yusuf</span>()
                         Agentic AI systems and autonomous workflows
                     </div>
                     <div class="interest-item">
-                        <div class="interest-dot" style="background:#FFB86C)"></div>
+                        <div class="interest-dot" style="background:#FFB86C"></div>
                         Generative art and creative AI visuals
                     </div>
                     <div class="interest-item">
@@ -1025,7 +1141,85 @@ yusuf = <span class="c-prop">Yusuf</span>()
                         Open source, collaboration, building in public
                     </div>
                 </div>
+
+                <div class="tag" style="margin-top:2.5rem">// languages</div>
+                <div class="interests-list" style="margin-top:1rem">
+                    <div class="interest-item">
+                        <div class="interest-dot" style="background:var(--green)"></div>
+                        <span><span style="color:var(--white)">Uzbek</span> — native</span>
+                    </div>
+                    <div class="interest-item">
+                        <div class="interest-dot" style="background:var(--cyan)"></div>
+                        <span><span style="color:var(--white)">Russian</span> — intermediate</span>
+                    </div>
+                    <div class="interest-item">
+                        <div class="interest-dot" style="background:var(--indigo)"></div>
+                        <span><span style="color:var(--white)">English</span> — professional</span>
+                    </div>
+                </div>
             </div>
+        </div>
+    </section>
+
+    <!-- LIFE -->
+    <section id="life">
+        <div class="reveal">
+            <div class="tag">// life.exe</div>
+            <h2>Beyond the code</h2>
+            <p class="lead">When I'm not training models or debugging at midnight, this is where my time goes.</p>
+        </div>
+        <div class="life-grid reveal" style="transition-delay:.12s">
+
+            <div class="life-card">
+                <span class="life-card-icon">🎬</span>
+                <div class="life-card-title">Movies & TV Series</div>
+                <p class="life-card-desc">A proper cinephile at heart. From slow-burn thrillers to sci-fi that makes you
+                    question reality — always have a watchlist that's too long.</p>
+            </div>
+
+            <div class="life-card">
+                <span class="life-card-icon">🏋️</span>
+                <div class="life-card-title">Gym</div>
+                <p class="life-card-desc">Consistency over intensity. The gym is where I reset — no notifications, no
+                    models, just iron. It keeps everything else balanced.</p>
+            </div>
+
+            <div class="life-card">
+                <span class="life-card-icon">♟️</span>
+                <div class="life-card-title">Chess</div>
+                <p class="life-card-desc">Pattern recognition meets long-term thinking. Chess and machine learning share
+                    more DNA than you'd expect — both reward patience and strategy.</p>
+            </div>
+
+            <div class="life-card">
+                <span class="life-card-icon">✏️</span>
+                <div class="life-card-title">Drawing</div>
+                <p class="life-card-desc">Sketching as thinking. Sometimes a rough drawing explains what a hundred lines
+                    of code can't. Analog and proud of it.</p>
+            </div>
+
+            <div class="life-card">
+                <span class="life-card-icon">📚</span>
+                <div class="life-card-title">Books</div>
+                <p class="life-card-desc">Fiction, mostly. A good novel does what no dataset can — it puts you inside
+                    someone else's mind. Always mid-book, never without one nearby.</p>
+            </div>
+
+            <div class="life-card">
+                <span class="life-card-icon">🎮</span>
+                <div class="life-card-title">Video Games</div>
+                <p class="life-card-desc">Especially anything with deep world-building or clever mechanics. Games are
+                    interactive storytelling — and honestly, some of the best AI research inspiration.</p>
+            </div>
+
+            <div class="life-card"
+                style="grid-column: span 3; background: linear-gradient(135deg, rgba(91,90,248,0.08), rgba(0,212,255,0.05)); border-color: rgba(0,212,255,0.15);">
+                <span class="life-card-icon">🔭</span>
+                <div class="life-card-title">Anything new & exciting</div>
+                <p class="life-card-desc">A new framework drops, a paper shakes the field, a weird idea appears at 2am —
+                    I'm there. Curiosity isn't a hobby, it's a default state.</p>
+            </div>
+
         </div>
     </section>
 
@@ -1038,29 +1232,29 @@ yusuf = <span class="c-prop">Yusuf</span>()
                 Student, builder, collaborator. If you're working on something interesting in AI — reach out.
             </p>
             <div class="contact-links">
-                <a href="mailto:yusuf@komilov.codes" class="contact-link">
+                <a href="mailto:yusufbokomilov6@gmail.com" class="contact-link">
                     <svg viewBox="0 0 24 24">
                         <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
                         <polyline points="22,6 12,13 2,6" />
                     </svg>
                     Email
                 </a>
-                <a href="https://github.com/komilov" class="contact-link" target="_blank">
+                <a href="https://github.com/yusufboy12111" class="contact-link" target="_blank">
                     <svg viewBox="0 0 24 24">
                         <path
                             d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
                     </svg>
-                    GitHub
+                    Github
                 </a>
-                <a href="https://linkedin.com/in/yusufkomilov" class="contact-link" target="_blank">
+                <a href="https://instagram.com/mr.yusufboy" class="contact-link" target="_blank">
                     <svg viewBox="0 0 24 24">
-                        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-                        <rect x="2" y="9" width="4" height="12" />
-                        <circle cx="4" cy="4" r="2" />
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
                     </svg>
-                    LinkedIn
+                    Instagram
                 </a>
-                <a href="https://t.me/yusufkomilov" class="contact-link" target="_blank">
+                <a href="https://t.me/yusufboy_06" class="contact-link" target="_blank">
                     <svg viewBox="0 0 24 24">
                         <line x1="22" y1="2" x2="11" y2="13" />
                         <polygon points="22 2 15 22 11 13 2 9 22 2" />
@@ -1074,7 +1268,7 @@ yusuf = <span class="c-prop">Yusuf</span>()
     <footer>
         <div class="logo-bracket"
             style="font-family:'Space Grotesk',sans-serif;font-size:.85rem;font-weight:700;color:var(--white)">
-            [YK] komilov.codes
+            [YK] komilov.me
         </div>
         <div class="footer-made">Built with <span>curiosity</span> in Tashkent · 2026</div>
         <div class="footer-copy">© Yusuf Komilov</div>
@@ -1098,8 +1292,10 @@ yusuf = <span class="c-prop">Yusuf</span>()
         function sCurveR(t) {
             const N = Math.max(3, Math.ceil(pageH / gH));
             const y = t * pageH;
-            const cx = gW * 0.88;
-            const amp = gW * 0.18;
+            // On mobile: hug the right edge so the glow is visible but never over text
+            const isMobile = gW < 768;
+            const cx = isMobile ? gW * 0.97 : gW * 0.88;
+            const amp = isMobile ? gW * 0.04 : gW * 0.18;
             const x = cx + amp * Math.sin(t * Math.PI * 2 * N);
             return { x, y };
         }
@@ -1216,7 +1412,7 @@ yusuf = <span class="c-prop">Yusuf</span>()
 
         /* ── TYPEWRITER ── */
         const phrases = [
-            'AI student @ NUUz',
+            'AI student @ NewUz',
             'building RAG pipelines',
             'fine-tuning transformers',
             'making ML actually work',
@@ -1259,6 +1455,19 @@ yusuf = <span class="c-prop">Yusuf</span>()
             });
         }, { threshold: .3 });
         fills.forEach(f => barObs.observe(f));
+        /* ── HAMBURGER ── */
+        const burger = document.getElementById('nav-hamburger');
+        const navUl = document.querySelector('nav ul');
+        burger.addEventListener('click', () => {
+            burger.classList.toggle('active');
+            navUl.classList.toggle('open');
+        });
+        navUl.querySelectorAll('a').forEach(a => {
+            a.addEventListener('click', () => {
+                burger.classList.remove('active');
+                navUl.classList.remove('open');
+            });
+        });
     </script>
 </body>
 
